@@ -9,7 +9,10 @@ const prompt =
   'Any subject, mid-use by a window, plain wall behind, one worn detail in sharp focus, no text';
 const forcedDetail = 'a chipped enamel mug, still steaming';
 
+const entry = prompt + '\n' + forcedDetail;
+if (entry.length > 140) throw new Error(`entry is ${entry.length} characters, over the 140 gate`);
+
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 mkdirSync(out, { recursive: true });
-writeFileSync(join(out, 'entry.txt'), prompt + '\n' + forcedDetail + '\n', 'utf8');
-console.log(`wrote ${prompt.length + forcedDetail.length + 1}-character entry to ${join(out, 'entry.txt')}`);
+writeFileSync(join(out, 'entry.txt'), entry + '\n', 'utf8');
+console.log(`wrote ${entry.length}-character entry to ${join(out, 'entry.txt')}`);
